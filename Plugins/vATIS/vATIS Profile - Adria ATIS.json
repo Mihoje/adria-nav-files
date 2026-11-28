@@ -1,8 +1,8 @@
 {
-  "name": "Adria ATIS v2.92",
+  "name": "Adria ATIS v2.93",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026112707,
+  "updateSerial": 2026112701,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -1832,7 +1832,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -1847,28 +1847,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -1880,7 +1880,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -1968,7 +1968,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -2056,8 +2056,32 @@
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
         },
         {
-          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "text": "CAUTION, STRONG WIND.",
           "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
+        },
+        {
+          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "ordinal": 10,
           "enabled": false
         }
       ],
@@ -3922,7 +3946,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -3937,28 +3961,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -3970,7 +3994,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -4078,7 +4102,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -4166,8 +4190,32 @@
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
         },
         {
-          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "text": "CAUTION, STRONG WIND.",
           "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
+        },
+        {
+          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "ordinal": 10,
           "enabled": false
         }
       ],
@@ -6007,7 +6055,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -6022,28 +6070,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -6055,7 +6103,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -6163,7 +6211,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -6261,8 +6309,38 @@
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
         },
         {
-          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
           "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
+        },
+        {
+          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "ordinal": 10,
           "enabled": false
         }
       ],
@@ -8102,7 +8180,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -8117,28 +8195,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -8150,7 +8228,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -8258,7 +8336,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -8340,8 +8418,38 @@
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
         },
         {
-          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
           "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
+        },
+        {
+          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "ordinal": 10,
           "enabled": false
         }
       ],
@@ -10181,7 +10289,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -10196,28 +10304,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -10229,7 +10337,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -10337,7 +10445,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -10419,6 +10527,36 @@
           "ordinal": 4,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": [
@@ -12257,7 +12395,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -12272,28 +12410,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -12305,7 +12443,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -12413,7 +12551,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -12527,18 +12665,48 @@
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
         },
         {
-          "text": "RUNWAY 22 AVAILABLE FOR DEPARTURES.",
+          "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
           "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
+        },
+        {
+          "text": "RUNWAY 22 AVAILABLE FOR DEPARTURES.",
+          "ordinal": 10,
           "enabled": false
         },
         {
           "text": "RUNWAY 04 AVAILABLE FOR ARRIVALS.",
-          "ordinal": 6,
+          "ordinal": 11,
           "enabled": false
         },
         {
           "text": "CLEARANCE VIA PDC AVAILABLE.",
-          "ordinal": 7,
+          "ordinal": 12,
           "enabled": false
         }
       ],
@@ -14372,7 +14540,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -14387,28 +14555,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -14420,7 +14588,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -14503,7 +14671,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -14607,8 +14775,32 @@
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
         },
         {
-          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "text": "CAUTION, STRONG WIND.",
           "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
+        },
+        {
+          "text": "CLEARANCE VIA PDC AVAILABLE.",
+          "ordinal": 10,
           "enabled": false
         }
       ],
@@ -16448,7 +16640,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -16463,28 +16655,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -16496,7 +16688,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -16584,7 +16776,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -16701,6 +16893,30 @@
           "ordinal": 5,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": []
@@ -18533,7 +18749,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -18548,28 +18764,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -18581,7 +18797,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -18669,7 +18885,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -18755,6 +18971,30 @@
           "ordinal": 5,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": [
@@ -20593,7 +20833,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -20608,28 +20848,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -20641,7 +20881,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -20729,7 +20969,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -20815,6 +21055,30 @@
           "ordinal": 5,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": []
@@ -22647,7 +22911,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -22662,28 +22926,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -22695,7 +22959,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -22783,7 +23047,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -22847,6 +23111,30 @@
           "ordinal": 4,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": []
@@ -24679,7 +24967,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -24694,28 +24982,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -24727,7 +25015,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -24815,7 +25103,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -24879,6 +25167,30 @@
           "ordinal": 5,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": [
@@ -26717,7 +27029,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -26732,28 +27044,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -26765,7 +27077,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -26853,7 +27165,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -26933,6 +27245,30 @@
           "ordinal": 5,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": [
@@ -28771,7 +29107,7 @@
           }
         },
         "clouds": {
-          "identifyCeilingLayer": true,
+          "identifyCeilingLayer": false,
           "identifyCeilingLayerTextAtis": false,
           "textAtisCeilingPrefix": "CIG",
           "cloudCeilingLayerTypes": [
@@ -28786,28 +29122,28 @@
           },
           "automaticCbDetection": {
             "text": "//////CB",
-            "voice": "RADAR DETECTED C-B CLOUDS"
+            "voice": "CUMULONIMBUS DETECTED, CLOUD BASE NOT AVAILABLE"
           },
           "types": {
             "FEW": {
               "text": "FEW{altitude}",
-              "voice": "few clouds at {altitude}"
+              "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
               "text": "SCT{altitude}{convective}",
-              "voice": "{altitude} scattered {convective}"
+              "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
               "text": "BKN{altitude}{convective}",
-              "voice": "{altitude} broken {convective}"
+              "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
               "text": "OVC{altitude}{convective}",
-              "voice": "{altitude} overcast {convective}"
+              "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
               "text": "VV{altitude}",
-              "voice": "indefinite ceiling {altitude}"
+              "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
               "text": "NSC",
@@ -28819,7 +29155,7 @@
             },
             "CLR": {
               "text": "CLR",
-              "voice": "sky clear below one-two thousand"
+              "voice": "SKY CLEAR"
             },
             "SKC": {
               "text": "SKC",
@@ -28902,7 +29238,7 @@
         "notams": {
           "template": {
             "text": "NOTAMS... {notams}",
-            "voice": "NOTICES TO AIR MISSIONS: {notams}"
+            "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
@@ -28982,6 +29318,30 @@
           "ordinal": 5,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL OR recentweather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG OR recentweather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ)"
+        },
+        {
+          "text": "CAUTION, STRONG WIND.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
+        },
+        {
+          "text": "CAUTION, THUNDERSTORMS FORECAST.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
+        },
+        {
+          "text": "DE-ICING AVAILABLE ON REQUEST.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
       "notamDefinitions": []
