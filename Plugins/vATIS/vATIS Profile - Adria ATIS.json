@@ -2,7 +2,7 @@
   "name": "Adria ATIS v2.94",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026112804,
+  "updateSerial": 2026112807,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -2116,7 +2116,8 @@
           "ordinal": 6,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "9921a4f6-ea5b-408f-8350-c736fa655824",
@@ -4225,7 +4226,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "e7b736b6-f2a9-49e1-b71f-bb949ab726f6",
@@ -6350,7 +6352,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "9a00234f-b46e-4c7f-9ea2-40cf199387f3",
@@ -8459,7 +8462,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "eaf1b3aa-61b4-4ddb-9bf1-bb05c44b1896",
@@ -10565,7 +10569,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "776e1493-9397-4891-b370-2d0238a6c6d2",
@@ -12710,7 +12715,8 @@
           "enabled": false
         }
       ],
-      "notamDefinitions": []
+      "notamDefinitions": [],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "5f94225e-a31e-4f4c-9b26-9ad04429e2e1",
@@ -14810,7 +14816,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "8b100780-762d-4a2c-8286-47f267e9f736",
@@ -16919,7 +16926,8 @@
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
-      "notamDefinitions": []
+      "notamDefinitions": [],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "fc382baa-db7f-4c2b-857d-328279e917d9",
@@ -19003,7 +19011,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "ed3c5c6d-e11e-443c-bf77-2d8fffc05c81",
@@ -21081,7 +21090,8 @@
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
-      "notamDefinitions": []
+      "notamDefinitions": [],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "7a7f8305-8ec7-4f53-a85d-50cd7b0e4e38",
@@ -23137,7 +23147,8 @@
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
-      "notamDefinitions": []
+      "notamDefinitions": [],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "1d12b4b8-0694-4edd-b0f3-4c411bd0aadf",
@@ -25199,7 +25210,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "0b58840b-9347-4f6c-b944-273acb545549",
@@ -27277,7 +27289,8 @@
           "ordinal": 1,
           "enabled": false
         }
-      ]
+      ],
+      "randomizeAtisLetterOnConnect": true
     },
     {
       "id": "62015019-1cda-4643-86d4-81f0f17ee4bf",
@@ -29344,7 +29357,8 @@
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
       ],
-      "notamDefinitions": []
+      "notamDefinitions": [],
+      "randomizeAtisLetterOnConnect": true
     }
   ],
   "version": 4
