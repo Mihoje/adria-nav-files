@@ -2,7 +2,7 @@
   "name": "Adria ATIS v2.94",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026112803,
+  "updateSerial": 2026112804,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -1987,7 +1987,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Male",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -4121,7 +4121,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -6230,7 +6230,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Male",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -8355,7 +8355,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -10464,7 +10464,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -12570,7 +12570,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -14690,7 +14690,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -16795,7 +16795,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -18904,7 +18904,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -20988,7 +20988,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -23066,7 +23066,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -25122,7 +25122,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Male",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -27184,7 +27184,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
@@ -29257,7 +29257,7 @@
       "atisVoice": {
         "useTextToSpeech": true,
         "voice": "UK Female",
-        "speechRate": 180
+        "speechRate": 130
       },
       "presets": [
         {
