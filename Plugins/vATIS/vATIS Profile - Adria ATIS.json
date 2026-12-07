@@ -1,8 +1,8 @@
 {
-  "name": "Adria ATIS v2.95",
+  "name": "Adria ATIS v2.96",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026120402,
+  "updateSerial": 2026120701,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -29,38 +29,38 @@
           },
           "standard": {
             "template": {
-              "text": "WIND {wind_dir} DEGREES {wind_spd} KT",
+              "text": "{wind_dir}/{wind_spd}KT",
               "voice": "WIND {wind_dir} DEGREES {wind_spd} KNOTS"
             }
           },
           "standardGust": {
             "template": {
-              "text": "WIND {wind_dir} DEGREES {wind_spd} KT GUSTING {wind_gust} KT",
+              "text": "{wind_dir}/{wind_spd}KT MAX{wind_gust}KT",
               "voice": "WIND {wind_dir} DEGREES {wind_spd} KNOTS GUSTING {wind_gust} KNOTS"
             }
           },
           "variable": {
             "template": {
-              "text": "WIND VRB {wind_spd} KT",
+              "text": "VRB {wind_spd}KT",
               "voice": "WIND VARIABLE {wind_spd} KNOTS"
             }
           },
           "variableGust": {
             "template": {
-              "text": "WIND VRB {wind_spd} KT GUSTING {wind_gust} KT",
+              "text": "VRB {wind_spd}KT MAX{wind_gust}KT",
               "voice": "WIND VARIABLE {wind_spd} KNOTS GUSTING {wind_gust} KNOTS"
             }
           },
           "variableDirection": {
             "template": {
-              "text": "VARYING {wind_vmin}V{wind_vmax}",
+              "text": "VRB BTN {wind_vmin}/ AND {wind_vmax}/",
               "voice": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
             }
           },
           "calm": {
             "calmWindSpeed": 2,
             "template": {
-              "text": "WIND CALM",
+              "text": "CALM",
               "voice": "WIND CALM"
             }
           }
@@ -1821,7 +1821,7 @@
             }
           },
           "template": {
-            "text": "WX {weather}",
+            "text": "{weather}",
             "voice": "{weather}"
           }
         },
@@ -1840,7 +1840,7 @@
             "OVC"
           ],
           "convertToMetric": false,
-          "isAltitudeInHundreds": false,
+          "isAltitudeInHundreds": true,
           "undeterminedLayerAltitude": {
             "text": "undetermined",
             "voice": "undetermined"
@@ -1851,23 +1851,23 @@
           },
           "types": {
             "FEW": {
-              "text": "FEW{altitude}",
+              "text": "FEW {altitude}FT {convective}",
               "voice": "FEW {altitude} {feet} {convective}"
             },
             "SCT": {
-              "text": "SCT{altitude}{convective}",
+              "text": "SCT {altitude}FT {convective}",
               "voice": "SCATTERED {altitude} {feet} {convective}"
             },
             "BKN": {
-              "text": "BKN{altitude}{convective}",
+              "text": "BKN {altitude}FT {convective}",
               "voice": "BROKEN {altitude} {feet} {convective}"
             },
             "OVC": {
-              "text": "OVC{altitude}{convective}",
+              "text": "OVC {altitude}FT {convective}",
               "voice": "OVERCAST {altitude} {feet} {convective}"
             },
             "VV": {
-              "text": "VV{altitude}",
+              "text": "VV {altitude}FT",
               "voice": "VERTICAL VISIBILITY {altitude} {feet}"
             },
             "NSC": {
@@ -1900,7 +1900,7 @@
           "usePlusPrefix": false,
           "speakLeadingZero": false,
           "template": {
-            "text": "TEMP {temp}",
+            "text": "T{temp:##'MS'}",
             "voice": "TEMPERATURE {temp}"
           }
         },
@@ -1908,14 +1908,14 @@
           "usePlusPrefix": false,
           "speakLeadingZero": false,
           "template": {
-            "text": "DP {dewpoint}",
+            "text": "DP{dewpoint:##'MS'}",
             "voice": "DEWPOINT {dewpoint}"
           }
         },
         "altimeter": {
           "pronounceDecimal": false,
           "template": {
-            "text": "QNH {altimeter}",
+            "text": "QNH {altimeter}HPA",
             "voice": "QNH {altimeter} HECTOPASCALS"
           }
         },
@@ -1927,7 +1927,7 @@
           "temporaryText": "TEMPO",
           "temporaryVoice": "Temporary",
           "template": {},
-          "templateText": "TREND {Trend}",
+          "templateText": "{Trend}",
           "templateVoice": "TREND, {Trend}"
         },
         "windShear": {
@@ -1961,20 +1961,20 @@
             }
           ],
           "template": {
-            "text": "TRANSITION LEVEL {trl}",
+            "text": "TL {trl}",
             "voice": "TRANSITION LEVEL {trl}"
           }
         },
         "notams": {
           "template": {
-            "text": "NOTAMS... {notams}",
+            "text": "{notams}",
             "voice": "NOTAMS: {notams}"
           }
         },
         "closingStatement": {
           "autoIncludeClosingStatement": true,
           "template": {
-            "text": " THIS WAS BEOGRAD ATIS INFORMATION {letter}.",
+            "text": "",
             "voice": "THIS WAS BEOGRAD ATIS INFORMATION {letter|word}"
           }
         }
@@ -1993,9 +1993,9 @@
         {
           "id": "e38183d6-2c9f-46d9-b6f9-e9ae9611c31a",
           "name": "RWY 30R",
-          "airportConditions": "EXPECT ILS APPROACH. RUNWAY 30R IN USE.",
+          "airportConditions": "",
           "notams": "NO CLEARANCE REQUIRED TO CROSS RUNWAY 30L. RUNWAY 12R/30L USED AS TAXIWAY ONLY.",
-          "template": "BEOGRAD INFORMATION [ATIS_CODE] [OBS_TIME]. [ARPT_COND] [TL]. [FULL_WX_STRING]. [NOTAMS]",
+          "template": "@LYBE_HDR [ATIS_CODE]\n@LYBE_METREP\n[OBS_TIME]\n@LYBE_EXPILS\n@LYBE_RWY30R\n[TL]\n[ARPT_COND]\n@LYBE_WIND30R [WIND]\n[VIS]\n[RVR]\n[PRESENT_WX]\n[CLOUDS]\n[TEMP] [DEW]\n[PRESSURE] @LYBE_QFE30R [QFE|335]@LYBE_HPA\n[RECENT_WX]\n[WS]\n[RWY_COND]\n[TREND]\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -2009,9 +2009,9 @@
         {
           "id": "85bf5b00-cdc0-49d8-8345-f15ad478e02c",
           "name": "RWY 12L",
-          "airportConditions": "EXPECT ILS APPROACH. RUNWAY 12L IN USE.",
+          "airportConditions": "",
           "notams": "NO CLEARANCE REQUIRED TO CROSS RUNWAY 12R. RUNWAY 12R/30L USED AS TAXIWAY ONLY.",
-          "template": "BEOGRAD INFORMATION [ATIS_CODE] [OBS_TIME]. [ARPT_COND] [TL]. [FULL_WX_STRING]. [NOTAMS]",
+          "template": "@LYBE_HDR [ATIS_CODE]\n@LYBE_METREP\n[OBS_TIME]\n@LYBE_EXPILS\n@LYBE_RWY12L\n[TL]\n[ARPT_COND]\n@LYBE_WIND12L [WIND]\n[VIS]\n[RVR]\n[PRESENT_WX]\n[CLOUDS]\n[TEMP] [DEW]\n[PRESSURE] @LYBE_QFE12L [QFE|318]@LYBE_HPA\n[RECENT_WX]\n[WS]\n[RWY_COND]\n[TREND]\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -2023,7 +2023,58 @@
           }
         }
       ],
-      "contractions": [],
+      "contractions": [
+        {
+          "variableName": "LYBE_HDR",
+          "text": "LYBE ARR ATIS",
+          "voice": "BEOGRAD INFORMATION"
+        },
+        {
+          "variableName": "LYBE_METREP",
+          "text": "MET REPORT",
+          "voice": ""
+        },
+        {
+          "variableName": "LYBE_EXPILS",
+          "text": "EXP ILS APP",
+          "voice": "EXPECT ILS APPROACH"
+        },
+        {
+          "variableName": "LYBE_RWY12L",
+          "text": "RWY 12L IN USE",
+          "voice": "RUNWAY 12L IN USE"
+        },
+        {
+          "variableName": "LYBE_RWY30R",
+          "text": "RWY 30R IN USE",
+          "voice": "RUNWAY 30R IN USE"
+        },
+        {
+          "variableName": "LYBE_WIND12L",
+          "text": "WIND RWY 12L TDZ",
+          "voice": ""
+        },
+        {
+          "variableName": "LYBE_WIND30R",
+          "text": "WIND RWY 30R TDZ",
+          "voice": ""
+        },
+        {
+          "variableName": "LYBE_QFE12L",
+          "text": "QFE RWY 12L",
+          "voice": "QFE RUNWAY 12L"
+        },
+        {
+          "variableName": "LYBE_QFE30R",
+          "text": "QFE RWY 30R",
+          "voice": "QFE RUNWAY 30R"
+        },
+        {
+          "variableName": "LYBE_HPA",
+          "text": "HPA",
+          "voice": " HECTOPASCALS"
+        }
+      ],
       "airportConditionDefinitions": [
         {
           "text": "LOW VISIBILITY PROCEDURES IN FORCE.",
@@ -2032,68 +2083,116 @@
           "weatherCondition": "rvr < 550m AND ceiling < 200ft"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "text": "FOR ATC CLEARANCE CONTACT DELIVERY 121 DECIMAL 975.",
           "ordinal": 2,
+          "enabled": true,
+          "onlineCondition": "LYBE_*DEL"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT GROUND 118 DECIMAL 300.",
+          "ordinal": 3,
+          "enabled": true,
+          "onlineCondition": "LYBE_*GND NOT LYBE_*DEL"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT TOWER 118 DECIMAL 100.",
+          "ordinal": 4,
+          "enabled": true,
+          "onlineCondition": "LYBE_*TWR NOT (LYBE_*DEL OR LYBE_*GND)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT RADAR 133 DECIMAL 100.",
+          "ordinal": 5,
+          "enabled": true,
+          "onlineCondition": "LYBE_APP NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT RADAR 119 DECIMAL 100.",
+          "ordinal": 6,
+          "enabled": true,
+          "onlineCondition": "LYBE_F_APP NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT BEOGRAD RADAR 123 DECIMAL 775.",
+          "ordinal": 7,
+          "enabled": true,
+          "onlineCondition": "LYBA_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT ADRIA RADAR 130 DECIMAL 550.",
+          "ordinal": 8,
+          "enabled": true,
+          "onlineCondition": "ADR_E_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_CTR)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT ADRIA RADAR 130 DECIMAL 000.",
+          "ordinal": 9,
+          "enabled": true,
+          "onlineCondition": "ADR_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_CTR OR ADR_E_CTR)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 10,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
+          "ordinal": 11,
           "enabled": true,
           "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
         },
         {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 12,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 13,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
-          "ordinal": 6,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 19,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         },
         {
           "text": "CLEARANCE VIA PDC AVAILABLE.",
-          "ordinal": 12,
+          "ordinal": 20,
           "enabled": false
         }
       ],
@@ -2129,7 +2228,9 @@
           "enabled": false
         }
       ],
-      "randomizeAtisLetterOnConnect": true
+      "randomizeAtisLetterOnConnect": true,
+      "airportConditionsSeparator": ".\\n",
+      "notamsSeparator": ".\\n"
     },
     {
       "id": "9921a4f6-ea5b-408f-8350-c736fa655824",
