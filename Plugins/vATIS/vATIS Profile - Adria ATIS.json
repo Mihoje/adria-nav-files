@@ -2,7 +2,7 @@
   "name": "Adria ATIS v2.96",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026120701,
+  "updateSerial": 2026120702,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -1995,7 +1995,7 @@
           "name": "RWY 30R",
           "airportConditions": "",
           "notams": "NO CLEARANCE REQUIRED TO CROSS RUNWAY 30L. RUNWAY 12R/30L USED AS TAXIWAY ONLY.",
-          "template": "@LYBE_HDR [ATIS_CODE]\n@LYBE_METREP\n[OBS_TIME]\n@LYBE_EXPILS\n@LYBE_RWY30R\n[TL]\n[ARPT_COND]\n@LYBE_WIND30R [WIND]\n[VIS]\n[RVR]\n[PRESENT_WX]\n[CLOUDS]\n[TEMP] [DEW]\n[PRESSURE] @LYBE_QFE30R [QFE|335]@LYBE_HPA\n[RECENT_WX]\n[WS]\n[RWY_COND]\n[TREND]\n[NOTAMS]",
+          "template": "@LYBE_HDR [ATIS_CODE]@LYBE_P\n@LYBE_METREP\n[OBS_TIME]@LYBE_P\n@LYBE_EXPILS@LYBE_P\n@LYBE_RWY30R@LYBE_P\n[TL]@LYBE_P\n[ARPT_COND]@LYBE_P\n@LYBE_WIND30R [WIND]@LYBE_P\n[VIS]@LYBE_P\n[RVR]@LYBE_P\n[PRESENT_WX]@LYBE_P\n[CLOUDS]@LYBE_P\n[TEMP] [DEW]@LYBE_P\n[PRESSURE] @LYBE_QFE30R [QFE|335]@LYBE_HPA@LYBE_P\n[RECENT_WX]@LYBE_P\n[WS]@LYBE_P\n[RWY_COND]@LYBE_P\n[TREND]@LYBE_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -2011,7 +2011,7 @@
           "name": "RWY 12L",
           "airportConditions": "",
           "notams": "NO CLEARANCE REQUIRED TO CROSS RUNWAY 12R. RUNWAY 12R/30L USED AS TAXIWAY ONLY.",
-          "template": "@LYBE_HDR [ATIS_CODE]\n@LYBE_METREP\n[OBS_TIME]\n@LYBE_EXPILS\n@LYBE_RWY12L\n[TL]\n[ARPT_COND]\n@LYBE_WIND12L [WIND]\n[VIS]\n[RVR]\n[PRESENT_WX]\n[CLOUDS]\n[TEMP] [DEW]\n[PRESSURE] @LYBE_QFE12L [QFE|318]@LYBE_HPA\n[RECENT_WX]\n[WS]\n[RWY_COND]\n[TREND]\n[NOTAMS]",
+          "template": "@LYBE_HDR [ATIS_CODE]@LYBE_P\n@LYBE_METREP\n[OBS_TIME]@LYBE_P\n@LYBE_EXPILS@LYBE_P\n@LYBE_RWY12L@LYBE_P\n[TL]@LYBE_P\n[ARPT_COND]@LYBE_P\n@LYBE_WIND12L [WIND]@LYBE_P\n[VIS]@LYBE_P\n[RVR]@LYBE_P\n[PRESENT_WX]@LYBE_P\n[CLOUDS]@LYBE_P\n[TEMP] [DEW]@LYBE_P\n[PRESSURE] @LYBE_QFE12L [QFE|318]@LYBE_HPA@LYBE_P\n[RECENT_WX]@LYBE_P\n[WS]@LYBE_P\n[RWY_COND]@LYBE_P\n[TREND]@LYBE_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -2073,6 +2073,11 @@
           "variableName": "LYBE_HPA",
           "text": "HPA",
           "voice": " HECTOPASCALS"
+        },
+        {
+          "variableName": "LYBE_P",
+          "text": "",
+          "voice": "."
         }
       ],
       "airportConditionDefinitions": [
@@ -2113,86 +2118,92 @@
           "onlineCondition": "LYBE_F_APP NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP)"
         },
         {
-          "text": "FOR ATC CLEARANCE CONTACT BEOGRAD RADAR 123 DECIMAL 775.",
+          "text": "FOR ATC CLEARANCE CONTACT BEOGRAD RADAR 134 DECIMAL 025.",
           "ordinal": 7,
           "enabled": true,
-          "onlineCondition": "LYBA_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP)"
+          "onlineCondition": "LYBA_N_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT BEOGRAD RADAR 123 DECIMAL 775.",
+          "ordinal": 8,
+          "enabled": true,
+          "onlineCondition": "LYBA_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_N_CTR)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT ADRIA RADAR 130 DECIMAL 550.",
-          "ordinal": 8,
+          "ordinal": 9,
           "enabled": true,
-          "onlineCondition": "ADR_E_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_CTR)"
+          "onlineCondition": "ADR_E_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_N_CTR OR LYBA_CTR)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT ADRIA RADAR 130 DECIMAL 000.",
-          "ordinal": 9,
+          "ordinal": 10,
           "enabled": true,
-          "onlineCondition": "ADR_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_CTR OR ADR_E_CTR)"
+          "onlineCondition": "ADR_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBE_F_APP OR LYBA_N_CTR OR LYBA_CTR OR ADR_E_CTR)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 10,
+          "ordinal": 11,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 11,
+          "ordinal": 12,
           "enabled": true,
           "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
         },
         {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 12,
+          "ordinal": 13,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 13,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
-          "ordinal": 14,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 15,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 16,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 17,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 18,
+          "ordinal": 19,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 19,
+          "ordinal": 20,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         },
         {
           "text": "CLEARANCE VIA PDC AVAILABLE.",
-          "ordinal": 20,
+          "ordinal": 21,
           "enabled": false
         }
       ],
