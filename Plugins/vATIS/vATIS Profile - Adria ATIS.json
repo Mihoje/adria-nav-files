@@ -2,7 +2,7 @@
   "name": "Adria ATIS v2.99",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026120804,
+  "updateSerial": 2026120807,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -15634,8 +15634,8 @@
       "atisFormat": {
         "observationTime": {
           "template": {
-            "text": "TIME {time}.",
-            "voice": "TIME {hour}{minute}. {special}"
+            "text": "TIME {hour}:{minute}.",
+            "voice": "TIME, {hour} {minute}. {special}"
           }
         },
         "surfaceWind": {
@@ -15646,39 +15646,39 @@
           },
           "standard": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS"
             }
           },
           "standardGust": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variable": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS"
             }
           },
           "variableGust": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variableDirection": {
             "template": {
-              "text": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
-              "voice": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
+              "text": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
+              "voice": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
             }
           },
           "calm": {
             "calmWindSpeed": 2,
             "template": {
-              "text": "WIND CALM",
-              "voice": "WIND CALM"
+              "text": "CALM",
+              "voice": "CALM"
             }
           }
         },
@@ -17546,8 +17546,8 @@
           "usePlusPrefix": false,
           "speakLeadingZero": false,
           "template": {
-            "text": "DEWPOINT {dewpoint:#'MINUS '}",
-            "voice": "DEWPOINT {dewpoint}"
+            "text": "DEW POINT {dewpoint:#'MINUS '}",
+            "voice": "DEW POINT {dewpoint}"
           }
         },
         "altimeter": {
@@ -17612,8 +17612,8 @@
         "closingStatement": {
           "autoIncludeClosingStatement": true,
           "template": {
-            "text": " CONFIRM INFORMATION {letter} ON FIRST CONTACT.",
-            "voice": "CONFIRM INFORMATION {letter|word} ON FIRST CONTACT."
+            "text": "END OF INFORMATION {letter}.",
+            "voice": "END OF INFORMATION {letter|word}."
           }
         }
       },
@@ -17633,7 +17633,7 @@
           "name": "LQBK - 16 ARR 34 DEP",
           "airportConditions": "EXPECT ILS APPROACH. RUNWAY 16 FOR ARRIVAL. RUNWAY 34 FOR DEPARTURE.",
           "notams": "",
-          "template": "THIS IS BANJA LUKA ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "BANJA LUKA INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 16. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -17647,9 +17647,9 @@
         {
           "id": "518a46d2-9f26-47f5-a627-e4ab43562d2e",
           "name": "LQBK16",
-          "airportConditions": "EXPECT ILS APPROACH. RUNWAY 16 FOR ARRIVAL AND DEPARTURE.",
+          "airportConditions": "EXPECT ILS APPROACH. RUNWAY 16 IN USE.",
           "notams": "",
-          "template": "THIS IS BANJA LUKA ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "BANJA LUKA INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 16. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -17665,7 +17665,7 @@
           "name": "LQBK - 16 ARR&DEP 34 DEP",
           "airportConditions": "EXPECT ILS APPROACH. RUNWAY 16 FOR ARRIVAL. RUNWAY 16 AND 34 FOR DEPARTURE AT ATC DISCRETION.",
           "notams": "",
-          "template": "THIS IS BANJA LUKA ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "BANJA LUKA INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 16. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -17679,9 +17679,9 @@
         {
           "id": "2c1ad501-38db-4562-8d51-b9547bddc6b4",
           "name": "LQBK34",
-          "airportConditions": "EXPECT RNP APPROACH. RUNWAY 34 FOR ARRIVAL AND DEPARTURE.",
+          "airportConditions": "EXPECT RNP APPROACH. RUNWAY 34 IN USE.",
           "notams": "",
-          "template": "THIS IS BANJA LUKA ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "BANJA LUKA INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 34. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -17813,8 +17813,8 @@
       "atisFormat": {
         "observationTime": {
           "template": {
-            "text": "TIME {time}.",
-            "voice": "TIME {hour}{minute}. {special}"
+            "text": "TIME {hour}:{minute}.",
+            "voice": "TIME, {hour} {minute}. {special}"
           }
         },
         "surfaceWind": {
@@ -17825,39 +17825,39 @@
           },
           "standard": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS"
             }
           },
           "standardGust": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variable": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS"
             }
           },
           "variableGust": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variableDirection": {
             "template": {
-              "text": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
-              "voice": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
+              "text": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
+              "voice": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
             }
           },
           "calm": {
             "calmWindSpeed": 2,
             "template": {
-              "text": "WIND CALM",
-              "voice": "WIND CALM"
+              "text": "CALM",
+              "voice": "CALM"
             }
           }
         },
@@ -19725,8 +19725,8 @@
           "usePlusPrefix": false,
           "speakLeadingZero": false,
           "template": {
-            "text": "DEWPOINT {dewpoint:#'MINUS '}",
-            "voice": "DEWPOINT {dewpoint}"
+            "text": "DEW POINT {dewpoint:#'MINUS '}",
+            "voice": "DEW POINT {dewpoint}"
           }
         },
         "altimeter": {
@@ -19791,8 +19791,8 @@
         "closingStatement": {
           "autoIncludeClosingStatement": true,
           "template": {
-            "text": " CONFIRM INFORMATION {letter} ON FIRST CONTACT.",
-            "voice": "CONFIRM INFORMATION {letter|word} ON FIRST CONTACT."
+            "text": "END OF INFORMATION {letter}.",
+            "voice": "END OF INFORMATION {letter|word}."
           }
         }
       },
@@ -19812,7 +19812,7 @@
           "name": "LQSA11",
           "airportConditions": "EXPECT ILS APPROACH. RUNWAY 11 FOR ARRIVAL. RUNWAY 29 FOR DEPARTURE.",
           "notams": "",
-          "template": "THIS IS SARAJEVO ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "SARAJEVO INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 11. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -19828,7 +19828,7 @@
           "name": "LQSA11 LVP",
           "airportConditions": "EXPECT ILS X APPROACH. RUNWAY 11 FOR ARRIVAL. RUNWAY 29 FOR DEPARTURE.",
           "notams": "",
-          "template": "THIS IS SARAJEVO ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "SARAJEVO INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 11. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -19967,8 +19967,8 @@
       "atisFormat": {
         "observationTime": {
           "template": {
-            "text": "TIME {time}.",
-            "voice": "TIME {hour}{minute}. {special}"
+            "text": "TIME {hour}:{minute}.",
+            "voice": "TIME, {hour} {minute}. {special}"
           }
         },
         "surfaceWind": {
@@ -19979,39 +19979,39 @@
           },
           "standard": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS"
             }
           },
           "standardGust": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variable": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS"
             }
           },
           "variableGust": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variableDirection": {
             "template": {
-              "text": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
-              "voice": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
+              "text": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
+              "voice": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
             }
           },
           "calm": {
             "calmWindSpeed": 2,
             "template": {
-              "text": "WIND CALM",
-              "voice": "WIND CALM"
+              "text": "CALM",
+              "voice": "CALM"
             }
           }
         },
@@ -21879,8 +21879,8 @@
           "usePlusPrefix": false,
           "speakLeadingZero": false,
           "template": {
-            "text": "DEWPOINT {dewpoint:#'MINUS '}",
-            "voice": "DEWPOINT {dewpoint}"
+            "text": "DEW POINT {dewpoint:#'MINUS '}",
+            "voice": "DEW POINT {dewpoint}"
           }
         },
         "altimeter": {
@@ -21945,8 +21945,8 @@
         "closingStatement": {
           "autoIncludeClosingStatement": true,
           "template": {
-            "text": " CONFIRM INFORMATION {letter} ON FIRST CONTACT.",
-            "voice": "CONFIRM INFORMATION {letter|word} ON FIRST CONTACT."
+            "text": "END OF INFORMATION {letter}.",
+            "voice": "END OF INFORMATION {letter|word}."
           }
         }
       },
@@ -21964,9 +21964,9 @@
         {
           "id": "c7b9d523-62a1-4f6a-a25a-bbf5a9a46162",
           "name": "LQTZ09",
-          "airportConditions": "EXPECT ILS APPROACH. RUNWAY 09 FOR ARRIVAL AND DEPARTURE.",
+          "airportConditions": "EXPECT ILS APPROACH. RUNWAY 09 IN USE.",
           "notams": "",
-          "template": "THIS IS TUZLA ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "TUZLA INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 09. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -21980,9 +21980,9 @@
         {
           "id": "ed6ccddc-54f2-452a-a104-64572de0c1c5",
           "name": "LQTZ27",
-          "airportConditions": "EXPECT RNP APPROACH. RUNWAY 27 FOR ARRIVAL AND DEPARTURE.",
+          "airportConditions": "EXPECT RNP APPROACH. RUNWAY 27 IN USE.",
           "notams": "",
-          "template": "THIS IS TUZLA ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "TUZLA INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 27. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -22121,8 +22121,8 @@
       "atisFormat": {
         "observationTime": {
           "template": {
-            "text": "TIME {time}.",
-            "voice": "TIME {hour}{minute}. {special}"
+            "text": "TIME {hour}:{minute}.",
+            "voice": "TIME, {hour} {minute}. {special}"
           }
         },
         "surfaceWind": {
@@ -22133,39 +22133,39 @@
           },
           "standard": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS"
             }
           },
           "standardGust": {
             "template": {
-              "text": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, {wind_dir} DEGREES, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "{wind_dir} DEGREES {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variable": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS"
             }
           },
           "variableGust": {
             "template": {
-              "text": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
-              "voice": "WIND, VARIABLE, {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
+              "text": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS",
+              "voice": "VARIABLE {wind_spd} KNOTS, MAXIMUM {wind_gust} KNOTS"
             }
           },
           "variableDirection": {
             "template": {
-              "text": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
-              "voice": "VARYING BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
+              "text": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES",
+              "voice": ", VARIABLE BETWEEN {wind_vmin} AND {wind_vmax} DEGREES"
             }
           },
           "calm": {
             "calmWindSpeed": 2,
             "template": {
-              "text": "WIND CALM",
-              "voice": "WIND CALM"
+              "text": "CALM",
+              "voice": "CALM"
             }
           }
         },
@@ -24033,8 +24033,8 @@
           "usePlusPrefix": false,
           "speakLeadingZero": false,
           "template": {
-            "text": "DEWPOINT {dewpoint:#'MINUS '}",
-            "voice": "DEWPOINT {dewpoint}"
+            "text": "DEW POINT {dewpoint:#'MINUS '}",
+            "voice": "DEW POINT {dewpoint}"
           }
         },
         "altimeter": {
@@ -24099,8 +24099,8 @@
         "closingStatement": {
           "autoIncludeClosingStatement": true,
           "template": {
-            "text": " CONFIRM INFORMATION {letter} ON FIRST CONTACT.",
-            "voice": "CONFIRM INFORMATION {letter|word} ON FIRST CONTACT."
+            "text": "END OF INFORMATION {letter}.",
+            "voice": "END OF INFORMATION {letter|word}."
           }
         }
       },
@@ -24120,7 +24120,7 @@
           "name": "LQMO33",
           "airportConditions": "EXPECT IGS X APPROACH. RUNWAY 33 FOR ARRIVAL. RUNWAY 15 FOR DEPARTURE.",
           "notams": "",
-          "template": "THIS IS MOSTAR ATIS INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. [NOTAMS] [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND]",
+          "template": "MOSTAR INFORMATION [ATIS_CODE]. [OBS_TIME] [ARPT_COND] [TL]. WIND RUNWAY 33. [WIND]. [VIS]. [RVR] [PRESENT_WX] [CLOUDS] [TEMP]. [DEW]. [PRESSURE]. [RECENT_WX] [WS] [RWY_COND] [NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
