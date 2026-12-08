@@ -2,7 +2,7 @@
   "name": "Adria ATIS v2.99",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026120803,
+  "updateSerial": 2026120804,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -26225,7 +26225,7 @@
           "id": "cf68a098-02d2-4a9d-9edd-d5e74dfdb620",
           "name": "RWY 34",
           "airportConditions": "",
-          "template": "@LWSK_HDR [ATIS_CODE]@LWSK_P\n@LWSK_METREP\n[OBS_TIME]@LWSK_P\n@LWSK_EXP0@LWSK_P\n@LWSK_RWY34@LWSK_P\n[TL]@LWSK_P\n[ARPT_COND]@LWSK_P\n@LWSK_WIND34 [WIND]@LWSK_P\n[VIS]@LWSK_P\n[RVR]@LWSK_P\n[PRESENT_WX]@LWSK_P\n[CLOUDS]@LWSK_P\n[TEMP] [DEW]@LWSK_P\n[PRESSURE] @LWSK_QFE34 [QFE|781]@LWSK_HPA@LWSK_P\n[RECENT_WX]@LWSK_P\n[WS]@LWSK_P\n[RWY_COND]@LWSK_P\n[TREND]@LWSK_P\n[NOTAMS]",
+          "template": "@LWSK_HDR [ATIS_CODE]@LWSK_P\n@LWSK_METREP\n[OBS_TIME]@LWSK_P\n@LWSK_EXP0@LWSK_P\n@LWSK_RWY34@LWSK_P\n[TL]@LWSK_P\n[ARPT_COND]@LWSK_P\n@LWSK_WIND34 [WIND]@LWSK_P\n[VIS]@LWSK_P\n[RVR]@LWSK_P\n[PRESENT_WX]@LWSK_P\n[CLOUDS]@LWSK_P\n[TEMP] [DEW]@LWSK_P\n[PRESSURE]@LWSK_P\n[RECENT_WX]@LWSK_P\n[WS]@LWSK_P\n[RWY_COND]@LWSK_P\n[TREND]@LWSK_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false
           },
@@ -26249,11 +26249,6 @@
           "voice": "."
         },
         {
-          "variableName": "LWSK_HPA",
-          "text": "HPA",
-          "voice": " HECTOPASCALS"
-        },
-        {
           "variableName": "LWSK_EXP0",
           "text": "EXP RADAR VECTORS FOR ILS APP RWY 34",
           "voice": "EXPECT RADAR VECTORING FOR ILS APPROACH RUNWAY 34"
@@ -26267,11 +26262,6 @@
           "variableName": "LWSK_WIND34",
           "text": "WIND RWY 34 TDZ",
           "voice": ""
-        },
-        {
-          "variableName": "LWSK_QFE34",
-          "text": "QFE RWY 34",
-          "voice": "QFE RUNWAY 34"
         }
       ],
       "airportConditionDefinitions": [
@@ -28381,7 +28371,7 @@
           "name": "RWY17",
           "airportConditions": "",
           "notams": "",
-          "template": "@LATI_HDR [ATIS_CODE]@LATI_P\n@LATI_METREP\n[OBS_TIME]@LATI_P\n@LATI_EXP0@LATI_P\n@LATI_RWY17@LATI_P\n[TL]@LATI_P\n[ARPT_COND]@LATI_P\n@LATI_WIND17 [WIND]@LATI_P\n[VIS]@LATI_P\n[RVR]@LATI_P\n[PRESENT_WX]@LATI_P\n[CLOUDS]@LATI_P\n[TEMP] [DEW]@LATI_P\n[PRESSURE] @LATI_QFE17 [QFE|126]@LATI_HPA@LATI_P\n[RECENT_WX]@LATI_P\n[WS]@LATI_P\n[RWY_COND]@LATI_P\n[TREND]@LATI_P\n[NOTAMS]",
+          "template": "@LATI_HDR [ATIS_CODE]@LATI_P\n@LATI_METREP\n[OBS_TIME]@LATI_P\n@LATI_EXP0@LATI_P\n@LATI_RWY17@LATI_P\n[TL]@LATI_P\n[ARPT_COND]@LATI_P\n@LATI_WIND17 [WIND]@LATI_P\n[VIS]@LATI_P\n[RVR]@LATI_P\n[PRESENT_WX]@LATI_P\n[CLOUDS]@LATI_P\n[TEMP] [DEW]@LATI_P\n[PRESSURE]@LATI_P\n[RECENT_WX]@LATI_P\n[WS]@LATI_P\n[RWY_COND]@LATI_P\n[TREND]@LATI_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -28397,7 +28387,7 @@
           "name": "RWY35",
           "airportConditions": "",
           "notams": "",
-          "template": "@LATI_HDR [ATIS_CODE]@LATI_P\n@LATI_METREP\n[OBS_TIME]@LATI_P\n@LATI_EXP1@LATI_P\n@LATI_RWY35@LATI_P\n[TL]@LATI_P\n[ARPT_COND]@LATI_P\n@LATI_WIND35 [WIND]@LATI_P\n[VIS]@LATI_P\n[RVR]@LATI_P\n[PRESENT_WX]@LATI_P\n[CLOUDS]@LATI_P\n[TEMP] [DEW]@LATI_P\n[PRESSURE] @LATI_QFE35 [QFE|126]@LATI_HPA@LATI_P\n[RECENT_WX]@LATI_P\n[WS]@LATI_P\n[RWY_COND]@LATI_P\n[TREND]@LATI_P\n[NOTAMS]",
+          "template": "@LATI_HDR [ATIS_CODE]@LATI_P\n@LATI_METREP\n[OBS_TIME]@LATI_P\n@LATI_EXP1@LATI_P\n@LATI_RWY35@LATI_P\n[TL]@LATI_P\n[ARPT_COND]@LATI_P\n@LATI_WIND35 [WIND]@LATI_P\n[VIS]@LATI_P\n[RVR]@LATI_P\n[PRESENT_WX]@LATI_P\n[CLOUDS]@LATI_P\n[TEMP] [DEW]@LATI_P\n[PRESSURE]@LATI_P\n[RECENT_WX]@LATI_P\n[WS]@LATI_P\n[RWY_COND]@LATI_P\n[TREND]@LATI_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false
           }
@@ -28420,11 +28410,6 @@
           "voice": "."
         },
         {
-          "variableName": "LATI_HPA",
-          "text": "HPA",
-          "voice": " HECTOPASCALS"
-        },
-        {
           "variableName": "LATI_EXP0",
           "text": "EXP ILS APP",
           "voice": "EXPECT ILS APPROACH"
@@ -28440,11 +28425,6 @@
           "voice": ""
         },
         {
-          "variableName": "LATI_QFE17",
-          "text": "QFE RWY 17",
-          "voice": "QFE RUNWAY 17"
-        },
-        {
           "variableName": "LATI_EXP1",
           "text": "EXP RNP APP",
           "voice": "EXPECT RNP APPROACH"
@@ -28458,11 +28438,6 @@
           "variableName": "LATI_WIND35",
           "text": "WIND RWY 35 TDZ",
           "voice": ""
-        },
-        {
-          "variableName": "LATI_QFE35",
-          "text": "QFE RWY 35",
-          "voice": "QFE RUNWAY 35"
         }
       ],
       "airportConditionDefinitions": [
@@ -30567,7 +30542,7 @@
           "name": "RWY 17",
           "airportConditions": "",
           "notams": "",
-          "template": "@BKPR_HDR [ATIS_CODE]@BKPR_P\n@BKPR_METREP\n[OBS_TIME]@BKPR_P\n@BKPR_EXP0@BKPR_P\n@BKPR_RWY17@BKPR_P\n[TL]@BKPR_P\n[ARPT_COND]@BKPR_P\n@BKPR_WIND17 [WIND]@BKPR_P\n[VIS]@BKPR_P\n[RVR]@BKPR_P\n[PRESENT_WX]@BKPR_P\n[CLOUDS]@BKPR_P\n[TEMP] [DEW]@BKPR_P\n[PRESSURE] @BKPR_QFE17 [QFE|1789]@BKPR_HPA@BKPR_P\n[RECENT_WX]@BKPR_P\n[WS]@BKPR_P\n[RWY_COND]@BKPR_P\n[TREND]@BKPR_P\n[NOTAMS]",
+          "template": "@BKPR_HDR [ATIS_CODE]@BKPR_P\n@BKPR_METREP\n[OBS_TIME]@BKPR_P\n@BKPR_EXP0@BKPR_P\n@BKPR_RWY17@BKPR_P\n[TL]@BKPR_P\n[ARPT_COND]@BKPR_P\n@BKPR_WIND17 [WIND]@BKPR_P\n[VIS]@BKPR_P\n[RVR]@BKPR_P\n[PRESENT_WX]@BKPR_P\n[CLOUDS]@BKPR_P\n[TEMP] [DEW]@BKPR_P\n[PRESSURE]@BKPR_P\n[RECENT_WX]@BKPR_P\n[WS]@BKPR_P\n[RWY_COND]@BKPR_P\n[TREND]@BKPR_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false
           }
@@ -30577,7 +30552,7 @@
           "name": "RWY 35",
           "airportConditions": "",
           "notams": "",
-          "template": "@BKPR_HDR [ATIS_CODE]@BKPR_P\n@BKPR_METREP\n[OBS_TIME]@BKPR_P\n@BKPR_EXP1@BKPR_P\n@BKPR_RWY35@BKPR_P\n[TL]@BKPR_P\n[ARPT_COND]@BKPR_P\n@BKPR_WIND35 [WIND]@BKPR_P\n[VIS]@BKPR_P\n[RVR]@BKPR_P\n[PRESENT_WX]@BKPR_P\n[CLOUDS]@BKPR_P\n[TEMP] [DEW]@BKPR_P\n[PRESSURE] @BKPR_QFE35 [QFE|1789]@BKPR_HPA@BKPR_P\n[RECENT_WX]@BKPR_P\n[WS]@BKPR_P\n[RWY_COND]@BKPR_P\n[TREND]@BKPR_P\n[NOTAMS]",
+          "template": "@BKPR_HDR [ATIS_CODE]@BKPR_P\n@BKPR_METREP\n[OBS_TIME]@BKPR_P\n@BKPR_EXP1@BKPR_P\n@BKPR_RWY35@BKPR_P\n[TL]@BKPR_P\n[ARPT_COND]@BKPR_P\n@BKPR_WIND35 [WIND]@BKPR_P\n[VIS]@BKPR_P\n[RVR]@BKPR_P\n[PRESENT_WX]@BKPR_P\n[CLOUDS]@BKPR_P\n[TEMP] [DEW]@BKPR_P\n[PRESSURE]@BKPR_P\n[RECENT_WX]@BKPR_P\n[WS]@BKPR_P\n[RWY_COND]@BKPR_P\n[TREND]@BKPR_P\n[NOTAMS]",
           "externalGenerator": {
             "enabled": false,
             "textUrl": "",
@@ -30606,11 +30581,6 @@
           "voice": "."
         },
         {
-          "variableName": "BKPR_HPA",
-          "text": "HPA",
-          "voice": " HECTOPASCALS"
-        },
-        {
           "variableName": "BKPR_EXP0",
           "text": "EXP ILS APP",
           "voice": "EXPECT ILS APPROACH"
@@ -30626,11 +30596,6 @@
           "voice": ""
         },
         {
-          "variableName": "BKPR_QFE17",
-          "text": "QFE RWY 17",
-          "voice": "QFE RUNWAY 17"
-        },
-        {
           "variableName": "BKPR_EXP1",
           "text": "EXP ILS APP",
           "voice": "EXPECT ILS APPROACH"
@@ -30644,11 +30609,6 @@
           "variableName": "BKPR_WIND35",
           "text": "WIND RWY 35 TDZ",
           "voice": ""
-        },
-        {
-          "variableName": "BKPR_QFE35",
-          "text": "QFE RWY 35",
-          "voice": "QFE RUNWAY 35"
         }
       ],
       "airportConditionDefinitions": [
