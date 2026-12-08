@@ -2,7 +2,7 @@
   "name": "Adria ATIS v2.99",
   "id": "a95741a8-ef3d-499b-96c5-90b1308f155a",
   "updateUrl": "https://raw.githubusercontent.com/Mihoje/adria-nav-files/refs/heads/master/Plugins/vATIS/vATIS%20Profile%20-%20Adria%20ATIS.json",
-  "updateSerial": 2026120704,
+  "updateSerial": 2026120801,
   "stations": [
     {
       "id": "34bb0376-a97e-4a76-af3e-0207463ed8e4",
@@ -84,10 +84,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -2088,116 +2089,158 @@
           "weatherCondition": "rvr < 550m AND ceiling < 200ft"
         },
         {
-          "text": "FOR ATC CLEARANCE CONTACT DELIVERY 121 DECIMAL 975.",
+          "text": "LOW VISIBILITY PROCEDURES IN PREPARATION.",
           "ordinal": 2,
+          "enabled": true,
+          "weatherCondition": "NOT (rvr < 550m AND ceiling < 200ft) AND (rvr <= 1000m OR ceiling <= 300ft OR trendvisibility < 800m OR trendceiling < 200ft OR trendweather INCLUDES FG)"
+        },
+        {
+          "text": "FOR ATC CLEARANCE CONTACT DELIVERY 121 DECIMAL 975.",
+          "ordinal": 3,
           "enabled": true,
           "onlineCondition": "LYBE_*DEL"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT GROUND 118 DECIMAL 300.",
-          "ordinal": 3,
+          "ordinal": 4,
           "enabled": true,
           "onlineCondition": "LYBE_*GND NOT LYBE_*DEL"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT TOWER 118 DECIMAL 100.",
-          "ordinal": 4,
+          "ordinal": 5,
           "enabled": true,
           "onlineCondition": "LYBE_*TWR NOT (LYBE_*DEL OR LYBE_*GND)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT RADAR 133 DECIMAL 100.",
-          "ordinal": 5,
+          "ordinal": 6,
           "enabled": true,
           "onlineCondition": "LYBE_APP NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT BEOGRAD RADAR 134 DECIMAL 025.",
-          "ordinal": 6,
+          "ordinal": 7,
           "enabled": true,
           "onlineCondition": "LYBA_N_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT BEOGRAD RADAR 123 DECIMAL 775.",
-          "ordinal": 7,
+          "ordinal": 8,
           "enabled": true,
           "onlineCondition": "LYBA_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBA_N_CTR)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT ADRIA RADAR 130 DECIMAL 550.",
-          "ordinal": 8,
+          "ordinal": 9,
           "enabled": true,
           "onlineCondition": "ADR_E_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBA_N_CTR OR LYBA_CTR)"
         },
         {
           "text": "FOR ATC CLEARANCE CONTACT ADRIA RADAR 130 DECIMAL 000.",
-          "ordinal": 9,
+          "ordinal": 10,
           "enabled": true,
           "onlineCondition": "ADR_CTR NOT (LYBE_*DEL OR LYBE_*GND OR LYBE_*TWR OR LYBE_APP OR LYBA_N_CTR OR LYBA_CTR OR ADR_E_CTR)"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 10,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 11,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 12,
+          "ordinal": 11,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 13,
+          "ordinal": 12,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
           "ordinal": 14,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
+          "ordinal": 15,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 16,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 17,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 18,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 19,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 20,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 15,
+          "ordinal": 21,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 22,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 16,
+          "ordinal": 23,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 17,
+          "ordinal": 24,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 18,
+          "ordinal": 25,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 19,
+          "ordinal": 26,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         },
         {
           "text": "CLEARANCE VIA PDC AVAILABLE.",
-          "ordinal": 20,
+          "ordinal": 27,
           "enabled": false
         }
       ],
@@ -2307,22 +2350,41 @@
           "southWest": "to the south-west",
           "west": "to the west",
           "northWest": "to the north-west",
-          "unlimitedVisibilityVoice": "visibility 10 kilometers or more",
-          "unlimitedVisibilityText": "10 KILOMETERS OR MORE",
-          "includeVisibilitySuffix": true,
-          "metersCutoff": 5000,
           "template": {
             "text": "VISIBILITY {visibility}",
             "voice": "VISIBILITY {visibility}"
           },
           "cavokText": "CAVOK",
-          "cavokVoice": "CAVOK"
+          "cavokVoice": "CAVOK",
+          "formatRules": [
+            {
+              "fromMeters": 0,
+              "text": "{m} METERS",
+              "voice": "{m} meters"
+            },
+            {
+              "fromMeters": 5000,
+              "text": "{km} KILOMETERS",
+              "voice": "{km} kilometers"
+            },
+            {
+              "fromMeters": 9999,
+              "text": "10 KILOMETERS OR MORE",
+              "voice": "10 kilometers or more"
+            }
+          ]
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR",
+          "tendencyText": {
+            "N": "N.",
+            "U": "U.",
+            "D": "D."
+          }
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -4287,62 +4349,134 @@
           "weatherCondition": "rvr < 550m OR ceiling < 200ft"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET.",
+          "text": "LOW VISIBILITY PROCEDURES IN PREPARATION.",
           "ordinal": 2,
           "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "NOT (rvr < 550m OR ceiling < 200ft) AND (rvr <= 1000m OR ceiling <= 300ft OR trendvisibility < 800m OR trendceiling < 200ft OR trendweather INCLUDES FG)"
         },
         {
-          "text": "RUNWAY CONDITION CODES 3, 3, 3. SNOW.",
+          "text": "RUNWAY CONDITION CODES 1, 1, 1. 100 PERCENT ICE.",
           "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 1, 1, 1. ICE.",
-          "ordinal": 4,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODES 3, 3, 3. CHEMICALLY TREATED.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 4, 4, 4. 100 PERCENT COMPACTED SNOW.",
           "ordinal": 5,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. FROST.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 25 PERCENT SLUSH.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET, CHEMICALLY TREATED.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT SLUSH.",
           "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 50 PERCENT SLUSH.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND NOT (weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT DRY SNOW.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT DRY SNOW.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT WET SNOW.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT WET SNOW.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT STANDING WATER.",
+          "ordinal": 15,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET.",
+          "ordinal": 16,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 50 PERCENT WET.",
+          "ordinal": 17,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND NOT (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT WET, CHEMICALLY TREATED.",
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT FROST.",
+          "ordinal": 19,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 20,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 21,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 22,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 23,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -4473,22 +4607,41 @@
           "southWest": "to the south-west",
           "west": "to the west",
           "northWest": "to the north-west",
-          "unlimitedVisibilityVoice": "visibility 10 kilometers or more",
-          "unlimitedVisibilityText": "10 KILOMETERS OR MORE",
-          "includeVisibilitySuffix": true,
-          "metersCutoff": 5000,
           "template": {
             "text": "VISIBILITY {visibility}",
             "voice": "VISIBILITY {visibility}"
           },
           "cavokText": "CAVOK",
-          "cavokVoice": "CAVOK"
+          "cavokVoice": "CAVOK",
+          "formatRules": [
+            {
+              "fromMeters": 0,
+              "text": "{m} METERS",
+              "voice": "{m} meters"
+            },
+            {
+              "fromMeters": 5000,
+              "text": "{km} KILOMETERS",
+              "voice": "{km} kilometers"
+            },
+            {
+              "fromMeters": 9999,
+              "text": "10 KILOMETERS OR MORE",
+              "voice": "10 kilometers or more"
+            }
+          ]
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR",
+          "tendencyText": {
+            "N": "N.",
+            "U": "U.",
+            "D": "D."
+          }
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -6463,68 +6616,134 @@
       "contractions": [],
       "airportConditionDefinitions": [
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET.",
+          "text": "RUNWAY CONDITION CODES 1, 1, 1. 100 PERCENT ICE.",
           "ordinal": 1,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 3, 3, 3. SNOW.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 1, 1, 1. ICE.",
-          "ordinal": 3,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODES 3, 3, 3. CHEMICALLY TREATED.",
+          "ordinal": 2,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 4, 4, 4. 100 PERCENT COMPACTED SNOW.",
+          "ordinal": 3,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 25 PERCENT SLUSH.",
           "ordinal": 4,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. FROST.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT SLUSH.",
           "ordinal": 5,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET, CHEMICALLY TREATED.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 50 PERCENT SLUSH.",
           "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND NOT (weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT DRY SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT WET SNOW.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT WET SNOW.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT STANDING WATER.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 50 PERCENT WET.",
+          "ordinal": 15,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND NOT (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT WET, CHEMICALLY TREATED.",
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT FROST.",
+          "ordinal": 17,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
-          "ordinal": 7,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
         },
         {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 19,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 20,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 21,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 22,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -6613,22 +6832,41 @@
           "southWest": "to the south-west",
           "west": "to the west",
           "northWest": "to the north-west",
-          "unlimitedVisibilityVoice": "visibility 10 kilometers or more",
-          "unlimitedVisibilityText": "10 KILOMETERS OR MORE",
-          "includeVisibilitySuffix": true,
-          "metersCutoff": 5000,
           "template": {
             "text": "VISIBILITY {visibility}",
             "voice": "VISIBILITY {visibility}"
           },
           "cavokText": "CAVOK",
-          "cavokVoice": "CAVOK"
+          "cavokVoice": "CAVOK",
+          "formatRules": [
+            {
+              "fromMeters": 0,
+              "text": "{m} METERS",
+              "voice": "{m} meters"
+            },
+            {
+              "fromMeters": 5000,
+              "text": "{km} KILOMETERS",
+              "voice": "{km} kilometers"
+            },
+            {
+              "fromMeters": 9999,
+              "text": "10 KILOMETERS OR MORE",
+              "voice": "10 kilometers or more"
+            }
+          ]
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR",
+          "tendencyText": {
+            "N": "N.",
+            "U": "U.",
+            "D": "D."
+          }
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -8587,68 +8825,134 @@
       "contractions": [],
       "airportConditionDefinitions": [
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET.",
+          "text": "RUNWAY CONDITION CODES 1, 1, 1. 100 PERCENT ICE.",
           "ordinal": 1,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 3, 3, 3. SNOW.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 1, 1, 1. ICE.",
-          "ordinal": 3,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODES 3, 3, 3. CHEMICALLY TREATED.",
+          "ordinal": 2,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 4, 4, 4. 100 PERCENT COMPACTED SNOW.",
+          "ordinal": 3,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 25 PERCENT SLUSH.",
           "ordinal": 4,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. FROST.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT SLUSH.",
           "ordinal": 5,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET, CHEMICALLY TREATED.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 50 PERCENT SLUSH.",
           "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND NOT (weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT DRY SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT WET SNOW.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT WET SNOW.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT STANDING WATER.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 50 PERCENT WET.",
+          "ordinal": 15,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND NOT (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT WET, CHEMICALLY TREATED.",
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT FROST.",
+          "ordinal": 17,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
-          "ordinal": 7,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
         },
         {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 19,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 20,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 21,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 22,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -8737,22 +9041,41 @@
           "southWest": "to the south-west",
           "west": "to the west",
           "northWest": "to the north-west",
-          "unlimitedVisibilityVoice": "visibility 10 kilometers or more",
-          "unlimitedVisibilityText": "10 KILOMETERS OR MORE",
-          "includeVisibilitySuffix": true,
-          "metersCutoff": 5000,
           "template": {
             "text": "VISIBILITY {visibility}",
             "voice": "VISIBILITY {visibility}"
           },
           "cavokText": "CAVOK",
-          "cavokVoice": "CAVOK"
+          "cavokVoice": "CAVOK",
+          "formatRules": [
+            {
+              "fromMeters": 0,
+              "text": "{m} METERS",
+              "voice": "{m} meters"
+            },
+            {
+              "fromMeters": 5000,
+              "text": "{km} KILOMETERS",
+              "voice": "{km} kilometers"
+            },
+            {
+              "fromMeters": 9999,
+              "text": "10 KILOMETERS OR MORE",
+              "voice": "10 kilometers or more"
+            }
+          ]
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR",
+          "tendencyText": {
+            "N": "N.",
+            "U": "U.",
+            "D": "D."
+          }
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -10716,71 +11039,137 @@
           "text": "RUNWAY CONDITION CODES 6, 6, 6. RUNWAY CONDITION DRY.",
           "ordinal": 1,
           "enabled": true,
-          "weatherCondition": "NOT ((weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)) AND NOT ((weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))) AND NOT (weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))) AND NOT (weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)) AND NOT ((recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL))"
+          "weatherCondition": "NOT ((weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))) AND NOT (weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND NOT (weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA)) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND weather INCLUDES +SN,+SHSN,+SG) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)) AND NOT (weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND weather INCLUDES +SN,+SHSN,+SG) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)) AND NOT ((weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)) AND NOT ((weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND NOT (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)) AND NOT ((recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)) AND NOT (weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL))"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. RUNWAY CONDITION WET.",
+          "text": "RUNWAY CONDITION CODES 1, 1, 1. 100 PERCENT ICE.",
           "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 3, 3, 3. RUNWAY CONDITION SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 1, 1, 1. RUNWAY CONDITION ICE.",
-          "ordinal": 4,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODES 3, 3, 3. RUNWAY CONDITION CHEMICALLY TREATED.",
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. CHEMICALLY TREATED.",
+          "ordinal": 3,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 4, 4, 4. 100 PERCENT COMPACTED SNOW.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 25 PERCENT SLUSH.",
           "ordinal": 5,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. RUNWAY CONDITION FROST.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT SLUSH.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. RUNWAY CONDITION WET, CHEMICALLY TREATED.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 50 PERCENT SLUSH.",
           "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND NOT (weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT DRY SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT DRY SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT DRY SNOW.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT WET SNOW.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT WET SNOW.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT STANDING WATER.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET.",
+          "ordinal": 15,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 50 PERCENT WET.",
+          "ordinal": 16,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND NOT (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT WET, CHEMICALLY TREATED.",
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT FROST.",
+          "ordinal": 18,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
-          "ordinal": 8,
+          "ordinal": 19,
           "enabled": true,
           "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
         },
         {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 9,
+          "ordinal": 20,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 10,
+          "ordinal": 21,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 11,
+          "ordinal": 22,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 12,
+          "ordinal": 23,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -10864,22 +11253,41 @@
           "southWest": "to the south-west",
           "west": "to the west",
           "northWest": "to the north-west",
-          "unlimitedVisibilityVoice": "visibility 10 kilometers or more",
-          "unlimitedVisibilityText": "10 KILOMETERS OR MORE",
-          "includeVisibilitySuffix": true,
-          "metersCutoff": 5000,
           "template": {
             "text": "VISIBILITY {visibility}",
             "voice": "VISIBILITY {visibility}"
           },
           "cavokText": "CAVOK",
-          "cavokVoice": "CAVOK"
+          "cavokVoice": "CAVOK",
+          "formatRules": [
+            {
+              "fromMeters": 0,
+              "text": "{m} METERS",
+              "voice": "{m} meters"
+            },
+            {
+              "fromMeters": 5000,
+              "text": "{km} KILOMETERS",
+              "voice": "{km} kilometers"
+            },
+            {
+              "fromMeters": 9999,
+              "text": "10 KILOMETERS OR MORE",
+              "voice": "10 kilometers or more"
+            }
+          ]
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR",
+          "tendencyText": {
+            "N": "N.",
+            "U": "U.",
+            "D": "D."
+          }
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -12886,79 +13294,145 @@
       "contractions": [],
       "airportConditionDefinitions": [
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET.",
+          "text": "RUNWAY CONDITION CODES 1, 1, 1. 100 PERCENT ICE.",
           "ordinal": 1,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 3, 3, 3. SNOW.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODES 1, 1, 1. ICE.",
-          "ordinal": 3,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODES 3, 3, 3. CHEMICALLY TREATED.",
+          "ordinal": 2,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 4, 4, 4. 100 PERCENT COMPACTED SNOW.",
+          "ordinal": 3,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 25 PERCENT SLUSH.",
           "ordinal": 4,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. FROST.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT SLUSH.",
           "ordinal": 5,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA"
         },
         {
-          "text": "RUNWAY CONDITION CODES 5, 5, 5. WET, CHEMICALLY TREATED.",
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 50 PERCENT SLUSH.",
           "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA AND NOT (weather INCLUDES -RASN,-SNRA,-SHRASN,-SHSNRA) AND NOT (weather INCLUDES +RASN,+SNRA,+SHRASN,+SHSNRA)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT DRY SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 50 PERCENT WET SNOW.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND NOT (weather INCLUDES +SN,+SHSN,+SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 3, 3, 3. 100 PERCENT WET SNOW.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c AND weather INCLUDES +SN,+SHSN,+SG"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 2, 2, 2. 100 PERCENT STANDING WATER.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 25 PERCENT WET.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 50 PERCENT WET.",
+          "ordinal": 15,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ) AND NOT (weather INCLUDES -RA,-DZ,-SHRA,-TSRA OR weather EXCLUDES RA,DZ)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT WET, CHEMICALLY TREATED.",
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODES 5, 5, 5. 100 PERCENT FROST.",
+          "ordinal": 17,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, BORA. MODERATE TO SEVERE TURBULENCE AND WIND SHEAR POSSIBLE ON APPROACH AND DEPARTURE.",
-          "ordinal": 7,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt"
         },
         {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 19,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt) AND NOT (winddir >= 10deg AND winddir <= 90deg AND gust >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 20,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 21,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 22,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         },
         {
           "text": "RUNWAY 22 AVAILABLE FOR DEPARTURES.",
-          "ordinal": 12,
+          "ordinal": 23,
           "enabled": false
         },
         {
           "text": "RUNWAY 04 AVAILABLE FOR ARRIVALS.",
-          "ordinal": 13,
+          "ordinal": 24,
           "enabled": false
         }
       ],
@@ -13051,10 +13525,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -15010,68 +15485,110 @@
           "weatherCondition": "rvr < 550m AND ceiling <= 200ft"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "text": "LOW VISIBILITY PROCEDURES IN PREPARATION.",
           "ordinal": 2,
           "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
+          "weatherCondition": "NOT (rvr < 550m AND ceiling <= 200ft) AND (rvr <= 1000m OR ceiling <= 300ft OR trendvisibility < 800m OR trendceiling < 200ft OR trendweather INCLUDES FG)"
         },
         {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 3,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 4,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 13,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         },
         {
           "text": "CLEARANCE VIA PDC AVAILABLE.",
-          "ordinal": 12,
+          "ordinal": 19,
           "enabled": false
         }
       ],
@@ -15164,10 +15681,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -17143,62 +17661,98 @@
           "enabled": false
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 2,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 3,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 12,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -17286,10 +17840,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -19234,62 +19789,98 @@
           "weatherCondition": "rvr < 550m"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 2,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 3,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 12,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -19383,10 +19974,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -21331,62 +21923,104 @@
           "weatherCondition": "rvr < 550m OR ceiling < 200ft"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "text": "LOW VISIBILITY PROCEDURES IN PREPARATION.",
           "ordinal": 2,
           "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
+          "weatherCondition": "NOT (rvr < 550m OR ceiling < 200ft) AND (rvr <= 1000m OR ceiling <= 300ft OR trendvisibility < 800m OR trendceiling < 200ft OR trendweather INCLUDES FG)"
         },
         {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 3,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 4,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 13,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -21474,10 +22108,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -23400,62 +24035,98 @@
       "contractions": [],
       "airportConditionDefinitions": [
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 1,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 3,
+          "ordinal": 1,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 4,
+          "ordinal": 2,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 3,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
           "ordinal": 5,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 6,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 6,
+          "ordinal": 11,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 7,
+          "ordinal": 13,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 8,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 9,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 10,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -23543,10 +24214,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -25469,62 +26141,98 @@
           "weatherCondition": "rvr < 400m"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 2,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 3,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 12,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -25618,10 +26326,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -27560,62 +28269,98 @@
           "weatherCondition": "visibility < 1000m OR rvr < 650m OR ceiling <= 400ft"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
-          "ordinal": 2,
-          "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
-        },
-        {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 2,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 3,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 4,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 12,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 13,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 14,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
@@ -27709,10 +28454,11 @@
           }
         },
         "runwayVisualRange": {
-          "neutralTendency": "Neutral",
-          "goingUpTendency": "Going Up",
-          "goingDownTendency": "Going Down",
-          "template": {}
+          "neutralTendency": "no change",
+          "goingUpTendency": "increasing",
+          "goingDownTendency": "decreasing",
+          "template": {},
+          "spokenText": "RVR"
         },
         "presentWeather": {
           "presentWeatherTypes": {
@@ -29646,62 +30392,104 @@
           "weatherCondition": "rvr <= 550m OR ceiling < 200ft"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "text": "LOW VISIBILITY PROCEDURES IN PREPARATION.",
           "ordinal": 2,
           "enabled": true,
-          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
-        },
-        {
-          "text": "RUNWAY CONDITION CODE 3 3 3, SNOW.",
-          "ordinal": 3,
-          "enabled": true,
-          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL)"
+          "weatherCondition": "NOT (rvr <= 550m OR ceiling < 200ft) AND (rvr <= 1000m OR ceiling <= 300ft OR trendvisibility < 800m OR trendceiling < 200ft OR trendweather INCLUDES FG)"
         },
         {
           "text": "RUNWAY CONDITION CODE 1 1 1, ICE.",
-          "ordinal": 4,
+          "ordinal": 3,
           "enabled": true,
           "weatherCondition": "(weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
           "text": "RUNWAY CONDITION CODE 3 3 3, CHEMICALLY TREATED.",
-          "ordinal": 5,
+          "ordinal": 4,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZDZ,-FZRA,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
+          "weatherCondition": "weather INCLUDES FZRA,FZDZ,PL AND NOT (weather INCLUDES +FZDZ OR (weather INCLUDES FZRA AND weather EXCLUDES -FZRA))"
         },
         {
-          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "text": "RUNWAY CONDITION CODE 4 4 4, COMPACTED SNOW.",
+          "ordinal": 5,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp <= -15c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, SLUSH.",
           "ordinal": 6,
           "enabled": true,
-          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather INCLUDES RASN,SNRA"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, DRY SNOW.",
+          "ordinal": 7,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET SNOW.",
+          "ordinal": 8,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND weather INCLUDES -SN,-SHSN,-SG AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, DRY SNOW.",
+          "ordinal": 9,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp <= -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 3 3 3, WET SNOW.",
+          "ordinal": 10,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES SN,SG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND temp > -15c AND weather EXCLUDES RASN,SNRA AND NOT (weather INCLUDES -SN,-SHSN,-SG) AND temp > -1c"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 2 2 2, STANDING WATER.",
+          "ordinal": 11,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES +RA,+SHRA,+TSRA,+DZ AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG)"
+        },
+        {
+          "text": "RUNWAY CONDITION CODE 5 5 5, WET.",
+          "ordinal": 12,
+          "enabled": true,
+          "weatherCondition": "(weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL) AND NOT (weather INCLUDES +RA,+SHRA,+TSRA,+DZ)"
         },
         {
           "text": "RUNWAY CONDITION CODE 5 5 5, WET, CHEMICALLY TREATED.",
-          "ordinal": 7,
+          "ordinal": 13,
           "enabled": true,
           "weatherCondition": "(recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
         },
         {
+          "text": "RUNWAY CONDITION CODE 5 5 5, FROST.",
+          "ordinal": 14,
+          "enabled": true,
+          "weatherCondition": "weather INCLUDES FZFG AND NOT (weather INCLUDES FZRA,FZDZ,PL) AND NOT (weather INCLUDES SN,SG) AND NOT (weather INCLUDES RA,DZ OR recentweather INCLUDES RA,DZ) AND NOT (recentweather INCLUDES SN,SG,FZRA,FZDZ,PL AND weather EXCLUDES SN,SG,FZRA,FZDZ,PL)"
+        },
+        {
           "text": "CAUTION, STRONG WIND.",
-          "ordinal": 8,
+          "ordinal": 15,
           "enabled": true,
           "weatherCondition": "(gust >= 35kt OR wind >= 25kt)"
         },
         {
           "text": "CAUTION, THUNDERSTORM ACTIVITY IN THE VICINITY OF THE AERODROME.",
-          "ordinal": 9,
+          "ordinal": 16,
           "enabled": true,
           "weatherCondition": "weather INCLUDES TS OR cloudtype INCLUDES CB"
         },
         {
           "text": "CAUTION, THUNDERSTORMS FORECAST.",
-          "ordinal": 10,
+          "ordinal": 17,
           "enabled": true,
           "weatherCondition": "trendweather INCLUDES TS AND weather EXCLUDES TS AND cloudtype EXCLUDES CB"
         },
         {
           "text": "DE-ICING AVAILABLE ON REQUEST.",
-          "ordinal": 11,
+          "ordinal": 18,
           "enabled": true,
           "weatherCondition": "temp <= 3c AND (weather INCLUDES SN,SG,PL,FZ,RA,DZ,FG,BR OR visibility < 1500m)"
         }
