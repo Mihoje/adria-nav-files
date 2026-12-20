@@ -68,6 +68,7 @@ Label_SID=0,1,0
 Label_AFL+VS=1,0,1
 Label_GS=1,0,1
 Label_STS=0,1,1
+Label_SI=1,0,0,0
 
 Label=GND:ARR:0:ALRT,0,0:ASSR_E,0,1:COMM,0,1
 Label=GND:ARR:1:CALLSIGN,0,0
@@ -78,6 +79,11 @@ Label=GND:DEP:0:ALRT,0,0:ASSR_E,0,1:DRWY,0,1:COMM,0,1
 Label=GND:DEP:1:CALLSIGN,0,0:STS,0,1
 Label=GND:DEP:2:SID,0,1:AHDG,0,1,0
 Label=GND:DEP:3:ATYP,0,0:WTC,0,1,0:RMK,0,1
+
+Label=APP:ALL:0:ALRT,0,0
+Label=APP:ALL:1:CALLSIGN,0,0:SI,0,1,30
+Label=APP:ALL:2:AFL+VS,0,0:ATYP,0,1
+Label=APP:ALL:3:
 
 List_Inbound_DTT=1
 List_Inbound_TYPE=1
@@ -100,6 +106,8 @@ List_Departure_WTC=1
 List_Departure_ADES=0
 List_Departure_EOBT=0
 List_Departure_STAND=0
+
+List_Outbound_SID=1
 
 Color_APP_Background=0,0,0
 Color_APP_Runway=255,255,255
