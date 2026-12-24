@@ -151,7 +151,7 @@ STCA=1
 STCA_VFR=0
 STCA_UseCFL=0
 STCA_Uncorrelated=1
-STCA_AlertSound=1
+STCA_AlertSound=0
 STCA_AlertSound_Filter=2
 STCA_Sep_Lat_SepLevel=0
 STCA_Floor=2000
@@ -181,70 +181,71 @@ BlindSpot=1
 BlindSpot_Level_Range=50
 BlindSpot_Time_Warning=240
 BlindSpot_Time_Aged=10
-Color_BS_No_Conflict=0,170,0
+Color_BS_No_Conflict=70,164,64
 Color_BS_Warning=255,0,0
-Color_BS_Unknown=255,128,0
+Color_BS_Unknown=247,134,47
 Color_BS_Aged=150,150,150
-Color_BS_Crossed_Level=250,170,15
+Color_BS_Crossed_Level=245,172,53
 
 // === COLOURS - SYSTEM, WINDOWS & SECTORS ===
 Color_Selected_Group=255,255,254
-Color_Selected_Period=255,255,41
-Color_Text_Notes=0,200,0 //MSG->Text notes bright green
+Color_Selected_Period=245,246,111
+Color_Text_Notes=88,192,82 //MSG->Text notes bright green
 Color_Field_Highlight=72,72,73
 Color_Trough=97,99,97
 Color_Flight_Highlight=36,41,45
-Color_Freq_Indicator=113,189,70
+Color_Freq_Indicator=124,185,93
 Color_Active_Sector=52,58,62
 
 // === COLOURS - TAGS & LABELS ===
 Color_Unconcerned=124,126,125 //Doesn't pass through sector
 Color_Concerned=105,144,106 //Notified >15mins
 Color_Coordination=140,179,121 //Coordinated <15mins
-Color_Assumed=255,255,255
+Color_Assumed=242,242,242
 Color_Redundant=156,126,91 //Transfered to next controller still in airspace
-Color_Warning=250,205,1
-Color_Information=41,245,41
+Color_Warning=246,206,60
+Color_Information=120,235,113
 Color_Urgency=255,0,0
-Color_AIW_Intrusion=255,152,0
-Color_Info_Coord=1,255,255
-Color_Unknown=239,224,42
-Color_VFR=135,128,118
-Color_Sid_Star_Allocation=15,185,15
+Color_AIW_Intrusion=249,156,49
+Color_Info_Coord=90,251,251
+Color_Unknown=237,224,76
+Color_VFR=189,162,248 //VFR flights (distinct from IFR label colours)
+Color_Sid_Star_Allocation=80,178,75
 
 // === COLOURS - ROUTE PROBE ===
-Color_Flight_Leg=110,210,110 //Light green
-Color_Information_FL=0,150,0 //Green
-Color_Potential_FL=0,0,255 //Blue
-Color_Warning_FL=255,255,0 //Yellow
+Color_Flight_Leg=126,206,124 //Light green
+Color_Information_FL=57,145,53 //Green
+Color_Potential_FL=44,97,232 //Blue
+Color_Warning_FL=250,251,76 //Yellow
 Color_Urgency_FL=255,0,0 // Red
 
 // === COLOURS - CPDLC ===
-Color_CPDLC_UM_Clearance=30,250,250
-Color_CPDLC_Controller_Late=212,128,44
+Color_CPDLC_UM_Clearance=89,246,246
+Color_CPDLC_Controller_Late=206,131,62
 Color_CPDLC_Discarded=128,128,128
-Color_CPDLC_DM_Request=30,250,250
-Color_CPDLC_Failed=212,128,44
-Color_CPDLC_Pilot_Late=212,124,44
-Color_CPDLC_Standby=212,128,44
-Color_CPDLC_Unable=212,128,44
+Color_CPDLC_DM_Request=89,246,246
+Color_CPDLC_Failed=206,131,62
+Color_CPDLC_Pilot_Late=206,128,62
+Color_CPDLC_Standby=206,131,62
+Color_CPDLC_Unable=206,131,62
 Color_CPDLC_Urgency=225,25,25
 
 // === COLOURS - MAPS & AREAS ===
-Color_Active_Map=198,174,58
-Color_Active_Map_Type_1=87,87,164
-Color_Active_Map_Type_2=80,162,74
+Color_Active_Map=196,174,74
+Color_Active_Map_Type_1=70,80,170
+Color_Active_Map_Type_2=90,160,84
 Color_Active_Map_Type_3=179,180,180
-Color_Active_Map_Type_4=200,53,18
-Color_Active_Map_Type_5=198,174,58
-Color_Active_RD_Infill_Map=90,90,90
-Color_Active_Text_Map=198,174,58
+Color_Active_Map_Type_4=185,73,49
+Color_Active_Map_Type_5=196,174,74
+Color_Active_RD_Infill_Map=62,64,66
+Color_Active_RD_Map=150,70,70
+Color_Active_Text_Map=196,174,74
 
 // === COLOURS - RUNWAYS ===
-Color_Runway=116,200,71
+Color_Runway=130,196,98
 Color_Rwy_App_Line_Inuse=81,90,90
 Color_Rwy_App_Line_Not_Inuse=90,90,16
-Color_Rwy_Locked=15,185,15
+Color_Rwy_Locked=80,178,75
 
 // === COLOURS - VERTICAL AID WINDOW ===
 Color_VAW_Profile=152,202,172

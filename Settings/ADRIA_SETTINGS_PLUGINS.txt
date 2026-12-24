@@ -250,7 +250,7 @@ TopSky plugin:ACList/SECTOR LIST/m_Column_4:PEL:7:1:65:0:0:1:TopSky plugin::
 TopSky plugin:ACList/SECTOR LIST/m_Column_5:ETN:7:1:10016:0:0:1:TopSky plugin::
 TopSky plugin:ACList/SECTOR LIST/m_Column_6:XFL:4:1:10003:24:24:1:TopSky plugin::
 TopSky plugin:ACList/SECTOR LIST/m_Column_7:COPX:5:0:10005:45:45:1:TopSky plugin:TopSky plugin:TopSky plugin
-TopSky plugin:ACList/SECTOR LIST/m_Column_8:ASSR:5:1:10041:62:62:1:TopSky plugin:TopSky plugin:TopSky plugin
+TopSky plugin:ACList/SECTOR LIST/m_Column_8:ASSR:5:1:10041:81:62:1:TopSky plugin:TopSky plugin:TopSky plugin
 TopSky plugin:ACList/SECTOR LIST/m_Column_9:FCOPX:5:0:10045:45:45:1:TopSky plugin:TopSky plugin:TopSky plugin
 VATAAssist:ACList/NEW LIST/m_Visible:0
 VATAAssist:ACList/NEW LIST/m_X:773
