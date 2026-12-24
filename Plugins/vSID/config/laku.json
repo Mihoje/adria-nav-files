@@ -1,0 +1,11 @@
+{
+    "LAKU":{
+        "elevation": 1160,
+        "runways": "01,19",
+        "transAlt": 10000,
+        "maxInitialClimb": 13000,
+        "sids": {
+            "initial": 7000
+        }
+    }
+}

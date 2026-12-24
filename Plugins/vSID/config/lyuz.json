@@ -1,0 +1,73 @@
+{
+    "LYUZ":{
+        "elevation": 3012,
+        "runways": "10,28",
+        "transAlt": 10000,
+        "maxInitialClimb": 13000,
+        "sids":{
+            "climbvia": true,
+			"initial": 10000,
+            "TORTO":{
+                "C":{
+                    "1":{
+                        "equip":{"NON-RNAV": true},
+                        "rwy":"10",
+                        "prio":2
+                    }
+                },
+                "E":{
+                    "1":{
+                        "equip":{"RNAV": true},
+                        "rwy":"10",
+                        "prio":1
+                    }
+                },
+                "D":{
+                    "1":{
+                        "equip":{"NON-RNAV": true},
+                        "rwy":"28",
+                        "prio":2
+                    }
+                },
+                "F":{
+                    "1":{
+                        "equip":{"RNAV": true},
+                        "rwy":"28",
+                        "prio":1
+                    }
+                }              
+            },
+            "KOSIV":{
+			"initial": 9000,
+                "C":{
+                    "1":{
+                        "equip":{"NON-RNAV": true},
+                        "rwy":"10",
+                        "prio":2
+                    }
+                },
+                "E":{
+                    "1":{
+                        "equip":{"RNAV": true},
+                        "rwy":"10",
+                        "prio":1
+                    }
+                },
+                "D":{
+                    "1":{
+                        "equip":{"NON-RNAV": true},
+                        "rwy":"28",
+                        "prio":1
+                    }
+                },
+                "F":{
+                    "1":{
+                        "equip":{"RNAV": true},
+                        "rwy":"28",
+                        "prio":1
+                    }
+                }       
+            }
+        }
+    }
+}
