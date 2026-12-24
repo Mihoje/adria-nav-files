@@ -8,26 +8,26 @@
             "initial": 5000,
             "SIRMI":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "D":{
-                    "8":{
+                    "9":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
                     }
                 },
                 "V":{
-                    "1":{
+                    "2":{
                         "rwy":"23",
                         "prio":1
                     }
                 },
                 "E":{
-                    "2":{
+                    "3":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -36,26 +36,26 @@
             },
             "UNIPA":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "V":{
-                    "1":{
+                    "2":{
                         "rwy":"23",
                         "prio":1
                     }
                 },
                 "G":{
-                    "1":{
+                    "2":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
                     }
                 },
                 "D":{
-                    "8":{
+                    "9":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
@@ -64,26 +64,26 @@
             },
             "REMPI":{
                 "W":{
-                    "1": {
+                    "2": {
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "C":{
-                    "2":{
+                    "3":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
                     }
                 },
                 "V":{
-                    "1": {
+                    "2": {
                         "rwy":"23",
                         "prio":1
                     }
                 },
                 "D":{
-                    "4":{
+                    "5":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -92,20 +92,20 @@
             },
             "ORAKA":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                "D":{
-                    "7":{
+                    "8":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
                     }
                 },
                 "C":{
-                    "5":{
+                    "6":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
@@ -114,27 +114,27 @@
             },
             "KENEM":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "J":{
-                    "1":{
+                    "2":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
                     }
                 },
                 "G":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":11
                     }
                 },
                 "H":{
-                    "8":{
+                    "9":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
@@ -143,20 +143,20 @@
             },
             "VELIT":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "E":{
-                    "8":{
+                    "9":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
                     }
                 },
                 "D":{
-                    "6":{
+                    "7":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
@@ -165,20 +165,20 @@
             },
             "SIPAL":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "D":{
-                    "7":{
+                    "8":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
                     }
                 },
                 "E":{
-                    "5":{
+                    "6":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
@@ -187,26 +187,26 @@
             },
             "ZDA":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "K":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
                     }
                 },
                 "V":{
-                    "1":{
+                    "2":{
                         "rwy":"23",
                         "prio":1
                     }
                 },
                 "P":{
-                    "8":{
+                    "9":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -215,26 +215,26 @@
             },
             "TORPO":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "D":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
                     }
                 },
                 "V":{
-                    "1":{
+                    "2":{
                         "rwy":"23",
                         "prio":1
                     }
                 },
                 "E":{
-                    "8":{
+                    "9":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -243,26 +243,26 @@
             },
             "VELUG":{
                 "W":{
-                    "1":{
+                    "2":{
                         "rwy":"05",
                         "prio":1
                     }
                 },
                 "C":{
-                    "2":{
+                    "3":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
                     }
                 },
                 "V":{
-                    "1":{
+                    "2":{
                         "rwy":"23",
                         "prio":1
                     }
                 },
                 "D":{
-                    "2":{
+                    "3":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -271,7 +271,7 @@
             },
             "SPL":{
                 "D":{
-                    "2":{
+                    "3":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -280,14 +280,14 @@
             },
             "RILIM": {
                 "E":{
-                    "3":{
+                    "4":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"05",
                         "prio":10
                     }
                 },
                 "F":{
-                    "5":{
+                    "6":{
                         "equip": {"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":10
@@ -296,7 +296,7 @@
             },
             "KEMIX": {
                 "A":{
-                    "3":{
+                    "4":{
                         "equip":{"RNAV": true,"NON-RNAV": true},
                         "rwy":"23",
                         "prio":99,

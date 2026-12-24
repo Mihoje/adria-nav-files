@@ -9,14 +9,14 @@
             "initial": 6000,
             "TISAK": {
                 "Z": {
-                    "equip":{"RNAV": true,"NON-RNAV": true},
                     "4":{
+                        "equip":{"RNAV": true,"NON-RNAV": true},
                         "rwy": "12L,12R",
                         "prio": 1
                     }
                 },
                 "H": {
-                    "3":{
+                    "4":{
                         "rwy": "12L,12R",
                         "prio": 2
                     }
@@ -143,7 +143,7 @@
                     }
                 },
                 "W":{
-                    "3":{
+                    "4":{
                         "rwy":"30L,30R",
                         "prio":1
                     }

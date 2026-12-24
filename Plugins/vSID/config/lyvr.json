@@ -21,6 +21,27 @@
                         "rwy":"19L",
                         "prio":10
                     }
+                },
+                "A":{
+                    "1":{
+                        "equip":{"RNAV": true,"NON-RNAV": true},
+                        "rwy":"01R",
+                        "prio":10
+                    }
+                },
+                "B":{
+                    "1":{
+                        "equip":{"RNAV": true,"NON-RNAV": true},
+                        "rwy":"01R",
+                        "prio":10
+                    }
+                },
+                "D":{
+                    "1":{
+                        "equip":{"RNAV": true,"NON-RNAV": true},
+                        "rwy":"19L",
+                        "prio":10
+                    }
                 }              
             },
             "MAVIT":{
@@ -32,6 +53,20 @@
                     }
                 },
                 "U":{
+                    "1":{
+                        "equip":{"RNAV": true,"NON-RNAV": true},
+                        "rwy":"19L",
+                        "prio":10
+                    }
+                },
+                "R":{
+                    "1":{
+                        "equip":{"RNAV": true,"NON-RNAV": true},
+                        "rwy":"01R",
+                        "prio":10
+                    }
+                },
+                "T":{
                     "1":{
                         "equip":{"RNAV": true,"NON-RNAV": true},
                         "rwy":"19L",

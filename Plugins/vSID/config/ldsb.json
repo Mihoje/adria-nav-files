@@ -8,26 +8,26 @@
             "climbvia": true,
             "SIPAL":{
                 "T":{
-                    "1":{
+                    "2":{
                         "rwy":"21",
                         "prio":1
                     }
                 },
                 "R":{
-                    "6":{
+                    "7":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"21",
                         "prio":10
                     }
                 },
                 "Q":{
-                    "1":{
+                    "2":{
                         "rwy":"03",
                         "prio":1
                     }
                 },
                 "S":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"03",
                         "prio":10
@@ -36,40 +36,40 @@
             },
             "SPL":{
                 "M":{
-                    "1":{
+                    "2":{
                         "rwy":"21",
                         "prio":1
                     }
                 },
                 "Q":{
-                    "1":{
+                    "2":{
                         "rwy":"03",
                         "prio":1
                     }
                 },
                 "R":{
-                    "5":{
+                    "6":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"21",
                         "prio":10
                     }
                 },
                 "S":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"03",
                         "prio":10
                     }
                 },
                 "T":{
-                    "5":{
+                    "6":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"03",
                         "prio":11
                     }
                 },
                 "U":{
-                    "6":{
+                    "7":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"03",
                         "prio":12

@@ -9,52 +9,52 @@
             "climbvia": true,
             "RAVAK":{
                 "L":{
-                    "2":{
+                    "3":{
                         "rwy":"11",
                         "prio":1
                     }
                 },
                 "K":{
-                    "2":{
+                    "3":{
                         "rwy":"11",
                         "prio":2
                     }
                 },
                 "F":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"11",
                         "prio":10
                     }
                 },
                 "G":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"11",
                         "prio":11
                     }
                 },
                 "N":{
-                    "2":{
+                    "3":{
                         "rwy":"29",
                         "prio":1
                     }
                 },
                 "M":{
-                    "2":{
+                    "3":{
                         "rwy":"29",
                         "prio":2
                     }
                 },
                 "E":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"29",
                         "prio":10
                     }
                 },
                 "D":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"29",
                         "prio":11
@@ -63,26 +63,26 @@
             },
             "BAJUN":{
                 "E":{
-                    "1":{
+                    "2":{
                         "rwy":"11",
                         "prio":1
                     }
                 },
                 "C":{
-                    "1":{
+                    "2":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"11",
                         "prio":10
                     }
                 },
                 "F":{
-                    "1":{
+                    "2":{
                         "rwy":"29",
                         "prio":1
                     }
                 },
                 "D":{
-                    "1":{
+                    "2":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"29",
                         "prio":10
@@ -91,26 +91,26 @@
             },
             "VAGEN":{
                 "E":{
-                    "2":{
+                    "3":{
                         "rwy":"11",
                         "prio":1
                     }
                 },
                 "C":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"11",
                         "prio":10
                     }
                 },
                 "F":{
-                    "2":{
+                    "3":{
                         "rwy":"29",
                         "prio":1
                     }
                 },
                 "D":{
-                    "7":{
+                    "8":{
                         "equip": {"NON-RNAV": true},
                         "rwy":"29",
                         "prio":10
@@ -119,13 +119,13 @@
             },
             "NISVA":{
                 "E":{
-                    "1":{
+                    "2":{
                         "rwy":"11",
                         "prio":1
                     }
                 },
                 "F":{
-                    "2":{
+                    "3":{
                         "rwy":"29",
                         "prio":1
                     }
@@ -133,14 +133,14 @@
             },
             "AZBUX":{
                 "C":{
-                    "1":{
+                    "2":{
                         "equip":{"RNAV": true,"NON-RNAV": true},
                         "rwy":"11",
                         "prio":1
                     }
                 },
                 "D":{
-                    "1":{
+                    "2":{
                         "equip":{"RNAV": true,"NON-RNAV": true},
                         "rwy":"29",
                         "prio":1
