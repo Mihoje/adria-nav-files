@@ -1,5 +1,6 @@
 Color_Arrival=255,200,15
 Color_Departure=33,196,255
+Color_Unknown=80,80,80
 Color_SelectedLabelBorder_Twr=255,255,255
 Color_SelectedLabelBorder_Gnd=255,255,255
 Color_SelectedFieldFill_Twr=220,220,220
@@ -8,19 +9,16 @@ RawVideo=0
 System_GUI_Version=1
 Equip_ProMode=0
 Track_Heading_Line=1
-Track_PredictionLine_TWR=1
-Track_PredictionLine_APP=1
+Track_PredictionLine_TWR=2
+Track_PredictionLine_APP=2
 TextNotes_Font=EuroScope
 GroundLabel_Font=Consolas
 AppLabel_Font=EuroScope
 ApwLabel_Font=EuroScope
 TowerLabel_Font=EuroScope
-Window_APP_Scale=1,12.5
-Window_APP_Scale=2,12.5
-Window_APP_AltFilter=1,6000
-Window_APP_AltFilter=2,6000
-Window_APP_Extensions=1,10
-Window_APP_Extensions=2,10
+Window_APP_Scale=12.5
+Window_APP_AltFilter=6000
+Window_APP_Extensions=10
 Window_APW_MaxDist=15
 Track_HistoryDots_GND=3
 System_CMAC_HighSpeed=35
@@ -83,10 +81,22 @@ Label=GND:DEP:1:CALLSIGN,0,0:STS,0,1
 Label=GND:DEP:2:SID,0,1:AHDG,0,1,0
 Label=GND:DEP:3:ATYP,0,0:WTC,0,1,0:RMK,0,1
 
-Label=APP:ALL:0:ALRT,0,0
-Label=APP:ALL:1:CALLSIGN,0,0:SI,0,1,30
-Label=APP:ALL:2:AFL+VS,0,0:ATYP,0,1
-Label=APP:ALL:3:
+Label=APP:ARR:0:ALRT,0,0
+Label=APP:ARR:1:CALLSIGN,0,0:SI,0,1,30
+Label=APP:ARR:2:AFL+VS,0,0:ATYP,0,1
+Label=APP:ARR:3:
+Label=APP:DEP:0:ALRT,0,0
+Label=APP:DEP:1:CALLSIGN,0,0:SI,0,1,30
+Label=APP:DEP:2:AFL+VS,0,0:ATYP,0,1
+Label=APP:DEP:3:
+Label=APP:UNC:0:ALRT,0,0
+Label=APP:UNC:1:CALLSIGN,0,0:SI,0,1,30
+Label=APP:UNC:2:AFL+VS,0,0:ATYP,0,1
+Label=APP:UNC:3:
+Label=APP:OTH:0:
+Label=APP:OTH:1:
+Label=APP:OTH:2:
+Label=APP:OTH:3:
 
 List_Inbound_DTT=1
 List_Inbound_TYPE=1
@@ -183,6 +193,7 @@ AppPath=LYUZ:NDB28:N043.53.55.471:E019.41.53.998:287.0:L:2966:3
 AppPath=LYVR:VOR01R:N045.08.35.901:E021.18.30.319:012.0:R:276:3
 
 [LDZA]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=04:65.0
 Airport_Runway_MaxWingspan=22:65.0
 Color_Departure=115,215,255
@@ -205,6 +216,7 @@ GroundLabel_Filter_Squawk_Error=1
 RawVideo=1
 
 [LYBE]
+Window_APP_AltFilter=1,6000
 Window_APP_Draw_Runways=0
 Airport_Runway_MaxWingspan=12L:65.0
 Airport_Runway_MaxWingspan=30R:65.0
@@ -219,12 +231,14 @@ Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [BKPR]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=17:65.0
 Airport_Runway_MaxWingspan=35:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LAKU]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=01:36.0
 Airport_Runway_MaxWingspan=19:36.0
 Color_Departure=150,210,255
@@ -233,18 +247,21 @@ Airport_Runway_Closed_Arr=01
 Airport_Runway_Closed_Dep=19
 
 [LATI]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=17:65.0
 Airport_Runway_MaxWingspan=35:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LDDU]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=11:65.0
 Airport_Runway_MaxWingspan=29:65.0
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LDLO]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=02:36.0
 Airport_Runway_MaxWingspan=20:36.0
 Color_Departure=115,215,255
@@ -252,36 +269,42 @@ Color_Arrival=255,172,85
 Airport_Runway_MaxWeight=02:27000
 
 [LDOS]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=11:65.0
 Airport_Runway_MaxWingspan=29:65.0
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LDPL]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=08:65.0
 Airport_Runway_MaxWingspan=26:65.0
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LDRI]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=14:65.0
 Airport_Runway_MaxWingspan=32:65.0
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LDSB]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=03:36.0
 Airport_Runway_MaxWingspan=21:36.0
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LDSP]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=05:65.0
 Airport_Runway_MaxWingspan=23:65.0
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LDZD]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=04:65.0
 Airport_Runway_MaxWingspan=22:65.0
 Airport_Runway_MaxWingspan=13:65.0
@@ -290,18 +313,21 @@ Color_Departure=115,215,255
 Color_Arrival=255,172,85
 
 [LJLJ]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=12:65.0
 Airport_Runway_MaxWingspan=30:65.0
 Color_Departure=90,205,255
 Color_Arrival=255,145,65
 
 [LJMB]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=14:65.0
 Airport_Runway_MaxWingspan=32:65.0
 Color_Departure=90,205,255
 Color_Arrival=255,145,65
 
 [LJPZ]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=15:36.0
 Airport_Runway_MaxWingspan=33:36.0
 Color_Departure=90,205,255
@@ -310,42 +336,49 @@ Airport_Runway_MaxCode=15:C
 Airport_Runway_MaxWTC=15:M
 
 [LQBK]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=16:65.0
 Airport_Runway_MaxWingspan=34:65.0
 Color_Departure=95,200,255
 Color_Arrival=255,155,55
 
 [LQMO]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=15:65.0
 Airport_Runway_MaxWingspan=33:65.0
 Color_Departure=95,200,255
 Color_Arrival=255,155,55
 
 [LQSA]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=11:65.0
 Airport_Runway_MaxWingspan=29:65.0
 Color_Departure=95,200,255
 Color_Arrival=255,155,55
 
 [LQTZ]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=09:65.0
 Airport_Runway_MaxWingspan=27:65.0
 Color_Departure=95,200,255
 Color_Arrival=255,155,55
 
 [LWOH]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=01:65.0
 Airport_Runway_MaxWingspan=19:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LWSK]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=16:65.0
 Airport_Runway_MaxWingspan=34:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYBT]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=12L:65.0
 Airport_Runway_MaxWingspan=30R:65.0
 Airport_Runway_MaxWingspan=12R:65.0
@@ -354,41 +387,48 @@ Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYKV]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=13:36.0
 Airport_Runway_MaxWingspan=31:36.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYNI]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=11:65.0
 Airport_Runway_MaxWingspan=29:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYPG]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=18:65.0
 Airport_Runway_MaxWingspan=36:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYTV]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=14:65.0
 Airport_Runway_MaxWingspan=32:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYUZ]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=10:65.0
 Airport_Runway_MaxWingspan=28:65.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LYVR]
+Window_APP_AltFilter=1,6000
 Airport_Runway_MaxWingspan=01R:24.0
 Airport_Runway_MaxWingspan=19L:24.0
 Color_Departure=150,210,255
 Color_Arrival=130,235,110
 
 [LDZL]
+Window_APP_AltFilter=1,6000
 Color_Departure=115,215,255
 Color_Arrival=255,172,85
